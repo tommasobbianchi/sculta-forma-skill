@@ -1,0 +1,23 @@
+TITOLO (max ~80 caratteri, niente emoji, niente maiuscole urlate):
+Una skill per Claude Code: la forma di un pezzo 3D come testo, verificata con numeri
+
+LINK:
+https://github.com/tommasobbianchi/sculta-forma-skill
+
+TESTO (da incollare nel campo testo, solo testo semplice):
+Quando un'IA aiuta a progettare o ricostruire un pezzo da stampare in 3D, la forma vive in troppi posti: una foto, una scansione, il CAD, la memoria del modello. Nessuno la verifica davvero.
+
+Questa skill per Claude Code tiene un solo file di testo (model.forma) con le quote parametriche, ognuna etichettata MISURATO, DATO o IPOTESI, e confronta ogni esportazione del CAD con quel file prima di stampare.
+
+Il motore e' Sculta (Rust, GPL-3.0, di wrong-nebula), un successore di Forma. La skill e' solo colla in Python: confronto, ponte verso Orca CAD, un hook che avvisa se si tocca il CAD senza aver scritto prima la forma.
+
+Misurato, non promesso:
+- ricalcolare una variante: circa 20 ms
+- volume script contro Orca CAD: stesso valore entro lo 0,002 %
+- una scansione da 459 mila triangoli ha bloccato Orca CAD per circa 6 minuti: ridotta con decimate, scarto di volume 0,04-0,06 %
+
+Limiti: il motore e' a mesh, non B-rep (i cilindri sono poligoni). Il STEP di Sculta non l'ho ancora aperto in FreeCAD. Oltre 200 mila triangoli l'importazione si blocca. Il pitch e' scritto con l'aiuto di un'IA, come il codice.
+
+Immagini (rendering del motore, forme d'esempio, non pezzi misurati):
+https://raw.githubusercontent.com/tommasobbianchi/sculta-forma-skill/main/img/macchinazero_cover.png
+Pitch completo con installazione e sorgenti: https://github.com/tommasobbianchi/sculta-forma-skill/blob/main/PITCH_IT.md
