@@ -1,23 +1,35 @@
-TITOLO (max ~80 caratteri, niente emoji, niente maiuscole urlate):
-Una skill per Claude Code: la forma di un pezzo 3D come testo, verificata con numeri
+TITOLO:
+Skill per Claude Code: il pezzo 3D come script di testo, confrontato con l'export del CAD
 
 LINK:
 https://github.com/tommasobbianchi/sculta-forma-skill
 
-TESTO (da incollare nel campo testo, solo testo semplice):
-Quando un'IA aiuta a progettare o ricostruire un pezzo da stampare in 3D, la forma vive in troppi posti: una foto, una scansione, il CAD, la memoria del modello. Nessuno la verifica davvero.
+TESTO:
+Chiedendo a un'IA di progettare un pezzo da stampare, di solito il pezzo esiste solo nella sua risposta: nessun numero, nessun controllo. Se poi lo trascrive nel CAD, nessuno verifica che il CAD abbia fatto quello che lo script diceva.
 
-Questa skill per Claude Code tiene un solo file di testo (model.forma) con le quote parametriche, ognuna etichettata MISURATO, DATO o IPOTESI, e confronta ogni esportazione del CAD con quel file prima di stampare.
+Ho scritto una skill per Claude Code che mette in mezzo un file di testo. Esempio, una flangia:
 
-Il motore e' Sculta (Rust, GPL-3.0, di wrong-nebula), un successore di Forma. La skill e' solo colla in Python: confronto, ponte verso Orca CAD, un hook che avvisa se si tocca il CAD senza aver scritto prima la forma.
+  w = 80        # DATO
+  hole_r = 4.5  # DATO
+  flange = cyl(w/2, 10, segs=64) | cut(cyl(hole_r, 14, at=holes))
 
-Misurato, non promesso:
-- ricalcolare una variante: circa 20 ms
-- volume script contro Orca CAD: stesso valore entro lo 0,002 %
-- una scansione da 459 mila triangoli ha bloccato Orca CAD per circa 6 minuti: ridotta con decimate, scarto di volume 0,04-0,06 %
+Ogni quota ha un'etichetta: MISURATO (calibro, scansione), DATO (tua o da scheda tecnica), IPOTESI (vista in foto). L'IA calcola il solido in pochi millisecondi e risponde coi numeri (volume, ingombro, se e' chiuso e stampabile), poi trascrive in FreeCAD o Orca CAD. Quando esporti lo STL dal CAD:
 
-Limiti: il motore e' a mesh, non B-rep (i cilindri sono poligoni). Il STEP di Sculta non l'ho ancora aperto in FreeCAD. Oltre 200 mila triangoli l'importazione si blocca. Il pitch e' scritto con l'aiuto di un'IA, come il codice.
+  compare.py flangia.forma export.stl
+  match: scarto 0.0 %
 
-Immagini (rendering del motore, forme d'esempio, non pezzi misurati):
+  compare.py flangia.forma export_sbagliato.stl    (fori troppo piccoli)
+  differ: mancano 2935 mm3, scarto 5.5 %, nella zona x -36..36, z 0..10
+
+Per una scansione si fa il contrario: si scrive lo script e lo si ritocca finche' il confronto con la scansione dice match.
+
+Il motore e' Sculta (Rust, GPL-3.0, wrong-nebula): ricalcolare una variante costa circa 20 ms. La skill (Python, GPL-3.0) e' solo il confronto, un ponte verso Orca CAD e un hook che avvisa se si modifica il CAD senza aver prima scritto la forma.
+
+Cosa ho misurato: il volume dello script e quello di Orca CAD coincidono entro lo 0,002 %. Una scansione da 459 mila triangoli ha bloccato Orca CAD per circa 6 minuti.
+
+Cosa non funziona o non ho verificato: il motore lavora su mesh, non su vero B-rep, quindi i cilindri sono poligoni. Non ho ancora aperto in FreeCAD il STEP prodotto da Sculta. L'hook e' provato con FreeCAD, Orca CAD e OpenSCAD, non con Onshape. Il testo e il codice sono scritti con l'aiuto di un'IA.
+
+Immagini (rendering del motore di forme d'esempio, non pezzi misurati):
 https://raw.githubusercontent.com/tommasobbianchi/sculta-forma-skill/main/img/macchinazero_cover.png
-Pitch completo con installazione e sorgenti: https://github.com/tommasobbianchi/sculta-forma-skill/blob/main/PITCH_IT.md
+
+Installazione e altri esempi: https://github.com/tommasobbianchi/sculta-forma-skill/blob/main/PITCH_IT.md
