@@ -1,0 +1,6 @@
+# frame: mm, Z up. Vite esagonale M8 con dado affiancato.
+units("mm")
+bolt = cyl(6.5, 5.3, at=(0,0,2.65), segs=6)
+  | add(cyl(4, 30, at=(0,0,20.3), segs=32))
+nut = cyl(6.5, 6.5, at=(25,0,3.25), segs=6)
+  | cut(cyl(4, 10, at=(25,0,3.25), segs=32))

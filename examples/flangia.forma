@@ -1,0 +1,12 @@
+# frame: mm, Z up, origin = centre of the bottom face. Flangia con 6 fori su circonferenza.
+units("mm")
+od = 80       # GIVEN
+bore = 20     # GIVEN
+t = 10        # GIVEN
+bc_r = 30     # GIVEN raggio circonferenza fori
+hole_r = 4.5  # GIVEN
+holes = [(bc_r*cos(i*pi/3), bc_r*sin(i*pi/3), t/2) for i in range(6)]
+flange = cyl(od/2, t, at=(0,0,t/2), segs=64)
+  | add(cyl(18, 14, at=(0,0,t+7-0.1), segs=48))
+  | cut(cyl(bore/2, 40, at=(0,0,10), segs=48))
+  | cut(cyl(hole_r, t+4, at=holes, segs=24))

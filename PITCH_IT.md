@@ -27,6 +27,21 @@ Cosa è stato misurato (non solo affermato):
 - Sculta e Orca CAD danno lo stesso volume entro lo 0,002 % (a 3 mm di collo: 12 321,773 contro 12 321,7735 mm³).
 - Una scansione grezza di 459 mila triangoli bloccava Orca CAD per circa 6 minuti; ridotta con `decimate` (circa 0,23 s) lo scarto di volume è dello 0,04 – 0,06 %.
 
+## Altri oggetti meccanici
+
+Cinque pezzi scritti ciascuno in 4-10 righe (sorgenti in `examples/`), tutti solidi chiusi secondo `--critique`:
+
+| | |
+|---|---|
+| ![Flangia](img/flangia.png) | ![Ingranaggio](img/ingranaggio.png) |
+| **Flangia** Ø80 con mozzo e 6 fori su circonferenza (`flangia.forma`) | **Ingranaggio** 20 denti, modulo 2 (`ingranaggio.forma`) |
+| ![Staffa a L](img/staffa_L.png) | ![Puleggia](img/puleggia.png) |
+| **Staffa a L** con 6 fori e nervatura (`staffa_L.forma`) | **Puleggia a gola**, per rivoluzione di un profilo (`puleggia.forma`) |
+| ![Vite e dado](img/dado_vite.png) | |
+| **Vite e dado** esagonali M8 (`dado_vite.forma`) | |
+
+Le immagini sono rendering del motore, non fotografie né esportazioni del CAD. Sono forme di esempio nate per questo pitch, non pezzi misurati.
+
 ## Installazione
 
 Servono Linux o macOS, Rust (per compilare Sculta), Python 3 e [Claude Code](https://claude.com/claude-code).

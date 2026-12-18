@@ -1,0 +1,8 @@
+# frame: mm, Z up. Staffa a L: base 60x40, parete 60x4x40, 4 fori base, 2 fori parete, nervatura.
+units("mm")
+t = 4         # GIVEN
+bracket = box(60, 40, t, z0=0)
+  | add(box(60, t, 40, at=(0, -20+t/2, 20)))
+  | add(box(t, 24, 24, at=(0, -4, 12+t/2)))
+  | cut(cyl(3.2, t+4, at=[(-20,5,t/2),(-20,15,t/2),(20,5,t/2),(20,15,t/2)], segs=24))
+  | cut(cyl(4, t+4, at=[(-15,-20+t/2,30),(15,-20+t/2,30)], axis=y, segs=24))

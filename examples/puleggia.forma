@@ -1,0 +1,4 @@
+# frame: mm, Z up. Puleggia a gola ottenuta per rivoluzione di un profilo (r, z).
+units("mm")
+prof = [(6,0),(30,0),(30,3),(26,6),(26,9),(30,12),(30,15),(14,15),(14,22),(10,22),(10,15),(6,15)]
+pulley = revolve(prof, segs=64)
