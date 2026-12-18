@@ -27,6 +27,58 @@ Cosa è stato misurato (non solo affermato):
 - Sculta e Orca CAD danno lo stesso volume entro lo 0,002 % (a 3 mm di collo: 12 321,773 contro 12 321,7735 mm³).
 - Una scansione grezza di 459 mila triangoli bloccava Orca CAD per circa 6 minuti; ridotta con `decimate` (circa 0,23 s) lo scarto di volume è dello 0,04 – 0,06 %.
 
+## Come si usa, in pratica
+
+Non si lancia nessun comando: si parla con Claude Code e la skill parte da sola. I comandi qui sotto sono quelli che Claude esegue per te; puoi eseguirli anche a mano. Gli output sono veri (flangia di `examples/flangia.forma`).
+
+### 1. "Disegnami un pezzo"
+
+Scrivi: *"fai una flangia Ø80 spessa 10, foro centrale Ø20, 6 fori da M8 su una circonferenza di raggio 30"*.
+
+Claude scrive prima lo script (`examples/flangia.forma`: ogni quota è una variabile con la sua etichetta), lo calcola e ti mostra il rendering. Solo dopo che l'hai approvato lo trascrive in FreeCAD o Orca CAD.
+
+```bash
+sculta eval --critique flangia.forma
+# flange: WT=ok vol=53032.318 size=[80.00, 80.00, 23.90]   (WT=ok: solido chiuso, stampabile)
+sculta eval --scene --render vista.png --view iso flangia.forma
+```
+
+### 2. "Cambia una quota"
+
+Scrivi: *"i fori devono essere da Ø12, non Ø9"*. Claude cambia una riga e ricalcola in millisecondi, prima di toccare il CAD:
+
+```bash
+# hole_r = 4.5  ->  hole_r = 6
+# volume 53032 mm3 -> 50097 mm3: sono 2935 mm3 di materiale in meno
+```
+
+### 3. "Il CAD ha fatto quello che volevo?"
+
+Scrivi: *"ho esportato lo STL dal CAD, controlla che sia come lo script"*. Claude lo confronta con lo script:
+
+```bash
+python3 scripts/compare.py flangia.forma esportato.stl
+# {"verdict": "match", "deviation_pct": 0.0, ...}        uscita 0: va bene
+```
+
+Se nel CAD i fori sono rimasti più piccoli, il confronto lo dice e dice dove:
+
+```bash
+python3 scripts/compare.py flangia.forma esportato_sbagliato.stl
+# {"verdict": "differ", "missing_vol": 2935.0, "deviation_pct": 5.53,
+#  "missing_bbox": [[-36, -32, 0], [36, 32, 10]]}        uscita 1: qui manca materiale
+```
+
+`missing_bbox` indica la zona dove manca materiale: lì guardi. Il confronto vede anche fori troppo piccoli o mancanti, perché conta i cerchi nelle sezioni.
+
+### 4. "Ricostruisci questo pezzo da una scansione"
+
+Scrivi: *"ecco la scansione del pezzo (calicat.stl), ricostruiscilo per stamparlo"*. Claude legge delle sezioni della scansione, scrive lo script, e lo confronta con la scansione finché dice `match`: è il caso del gatto più sotto. Se hai solo foto, serve almeno una misura vera (un calibro basta): senza quella nessun confronto numerico è possibile.
+
+### 5. "Prima di stampare, controlla"
+
+Scrivi: *"è stampabile? e ci passa una vite M4?"*. Lo script dà solido chiuso, spessori e volume; per le viti `sculta-cad hardware M4` dà foro filettato 3,3 mm, foro passante 4,5 mm, incasso testa e dado.
+
 ## Altri oggetti meccanici
 
 Cinque pezzi scritti ciascuno in 4-10 righe (sorgenti in `examples/`), tutti solidi chiusi secondo `--critique`:
