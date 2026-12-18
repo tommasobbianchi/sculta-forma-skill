@@ -1,0 +1,11 @@
+# frame: mm, Z up, origin = centre of the bottom face, X = long side. Test part for the Orca bridge.
+units("mm")
+w = 40        # GIVEN
+d = 30        # GIVEN
+h = 10        # GIVEN
+bore_r = 5    # GIVEN
+pin_r = 1.5   # GIVEN
+plate = box(w, d, h, z0=0)
+  | cut(cyl(bore_r, h + 4, at=(0, 0, h/2)))
+  | cut(cyl(pin_r, h + 4, at=[(-15, -10, h/2), (15, -10, h/2), (-15, 10, h/2), (15, 10, h/2)]))
+  | add(cyl(6, 8, at=(12, 0, h + 3.9)))
